@@ -1,35 +1,45 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
 
-function App() {
-  const [count, setCount] = useState(0)
+import "./App.css";
+
+export default function App() {
+  return (
+    <>
+      <Counter />
+    </>
+  );
+}
+
+function Counter() {
+  const [count, setCount] = useState(0);
+  const [step, setStep] = useState(1);
+
+  const date = new Date("June 21, 2027");
+  date.setDate(date.getDate() + count);
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
+      <button onClick={() => setStep((s) => s - 1)}>-</button>
+      <span>Step: {step} </span>
+      <button onClick={() => setStep((s) => s + 1)}>+</button>
+
+      <br />
+      <br />
+
+      <button onClick={() => setCount((c) => c - step)}>-</button>
+      <span>Count: {count} </span>
+      <button onClick={() => setCount((c) => c + step)}>+</button>
+
+      <p>
+        <span>
+          {count === 0
+            ? "Today is "
+            : count < 0
+            ? `${Math.abs(count)} days ago was `
+            : `${count} days from today is `}
+        </span>
+        {date.toDateString()}
       </p>
     </>
-  )
+  );
 }
-
-export default App
